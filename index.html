@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vitech — Innovative Solutions</title>
+  <meta name="description" content="Vitech Company — modern tech solutions, products and services." />
+
+  <!-- Favicon (SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230b1226'/%3E%3Ctext x='50' y='58' font-size='48' text-anchor='middle' fill='%23a5f3fc' font-family='Arial, Helvetica, sans-serif'%3EV%3C/text%3E%3C/svg%3E">
+
+  <style>
+    /* ===== Reset ===== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#0b1226}
+
+    :root{
+      --accent:#06b6d4; /* cyan */
+      --accent-2:#8b5cf6; /* violet */
+      --glass: rgba(255,255,255,0.08);
+      --card-bg: rgba(255,255,255,0.03);
+      --max-width:1200px;
+    }
+
+    body{background: radial-gradient(1200px 600px at 10% 10%, rgba(11,18,38,0.95), transparent 10%), linear-gradient(180deg,#071029 0%, #071229 60%), #041024; -webkit-font-smoothing:antialiased}
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:2rem}
+
+    /* ===== Header ===== */
+    header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+    .brand{display:flex;align-items:center;gap:0.9rem}
+    .logo{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(139,92,246,0.12), inset 0 -6px 18px rgba(0,0,0,0.2)}
+    .logo svg{width:36px;height:36px}
+    .brand h1{font-size:1.05rem;color:white;letter-spacing:0.02em}
+    .brand p{font-size:0.75rem;color:rgba(255,255,255,0.7);margin-top:2px}
+
+    nav{display:flex;gap:1rem;align-items:center}
+    .navlink{color:rgba(255,255,255,0.75);text-decoration:none;padding:0.45rem 0.6rem;border-radius:8px;font-weight:600}
+    .navlink:hover{background:rgba(255,255,255,0.03)}
+
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:0.45rem 0.8rem;border-radius:10px;color:#071029;font-weight:700;text-decoration:none;box-shadow:0 8px 30px rgba(8,20,40,0.6)}
+
+    /* ===== Hero ===== */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:center;padding:3rem 0}
+    .hero-left h2{font-size:2.35rem;color:white;line-height:1.02;margin-bottom:0.6rem}
+    .hero-left p{color:rgba(255,255,255,0.75);margin-bottom:1rem}
+
+    .kpi{display:flex;gap:1rem;margin-top:1rem}
+    .kpi .item{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:0.75rem 0.9rem;border-radius:10px;min-width:110px;text-align:center}
+    .kpi strong{display:block;font-size:1.1rem;color:white}
+    .kpi span{font-size:0.85rem;color:rgba(255,255,255,0.7)}
+
+    /* right panel - card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:1.4rem;border-radius:14px;backdrop-filter: blur(8px);box-shadow:0 10px 30px rgba(2,6,23,0.7);border:1px solid rgba(255,255,255,0.03)}
+    .card h3{margin-bottom:0.6rem;color:white}
+    .card p{color:rgba(255,255,255,0.8);font-size:0.95rem}
+
+    .input{display:flex;gap:0.6rem;margin-top:1rem}
+    .input input{flex:1;padding:0.6rem;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:white}
+    .input button{padding:0.6rem 0.9rem;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));font-weight:700}
+
+    /* ===== Services ===== */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+    .service{background:var(--card-bg);padding:1.2rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03);transition:transform .28s ease, box-shadow .28s ease}
+    .service:hover{transform:translateY(-8px);box-shadow:0 30px 50px rgba(8,20,40,0.6)}
+    .service h4{margin:0.6rem 0;color:white}
+    .service p{color:rgba(255,255,255,0.7);font-size:0.92rem}
+
+    /* ===== Footer ===== */
+    footer{margin-top:3rem;padding:2rem 0;border-top:1px solid rgba(255,255,255,0.03);color:rgba(255,255,255,0.7)}
+    .footer-grid{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+    /* ===== Utilities ===== */
+    .chips{display:flex;gap:0.5rem;flex-wrap:wrap}
+    .chip{padding:0.35rem 0.6rem;background:rgba(255,255,255,0.02);border-radius:999px;font-weight:700;color:rgba(255,255,255,0.9);font-size:0.8rem}
+
+    /* ===== Responsive ===== */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .services{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      header{flex-direction:column;align-items:flex-start}
+      .services{grid-template-columns:1fr}
+      .brand h1{font-size:0.95rem}
+      .hero-left h2{font-size:1.6rem}
+    }
+
+    /* ===== Micro animations ===== */
+    .glow{animation:floaty 6s ease-in-out infinite}
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px) rotate(-1deg)}100%{transform:translateY(0)}}
+
+    /* reveal on scroll */
+    .reveal{opacity:0;transform:translateY(8px) scale(.995);transition:all .7s cubic-bezier(.2,.9,.2,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* small helper for gradients in text */\    
+    .grad-text{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <!-- minimal SVG mark for V -->
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#06b6d4"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" rx="18" fill="url(#g)"/>
+            <path d="M30 30 L50 70 L70 30" stroke="#071029" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Vitech</h1>
+          <p>Innovative Technology Solutions</p>
+        </div>
+      </div>
+
+      <nav>
+        <a class="navlink" href="#services">Services</a>
+        <a class="navlink" href="#about">About</a>
+        <a class="navlink" href="#contact">Contact</a>
+        <a class="cta" href="#contact">Get Started</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <h2 class="reveal">Build faster. Ship smarter. <span class="grad-text">Vitech</span> powers ideas into products.</h2>
+        <p class="reveal">We design and develop modern web & mobile solutions — from product strategy to engineering — with a focus on speed, security and delightful UX.</p>
+
+        <div class="kpi reveal" style="--delay:0s">
+          <div class="item"><strong>120+</strong><span>Projects</span></div>
+          <div class="item"><strong>50+</strong><span>Clients</span></div>
+          <div class="item"><strong>99.9%</strong><span>Uptime</span></div>
+        </div>
+
+        <div style="margin-top:1.2rem" class="reveal">
+          <div class="chips">
+            <div class="chip">Custom Web Apps</div>
+            <div class="chip">Mobile Apps</div>
+            <div class="chip">Cloud & DevOps</div>
+            <div class="chip">AI Integration</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card glow reveal" aria-hidden="false">
+        <h3>Quick Project Planner</h3>
+        <p>Tell us what you need — we'll prepare a free 7‑day plan and estimate.</p>
+
+        <div class="input">
+          <input id="email" type="email" placeholder="your@company.com" aria-label="email">
+          <button id="sendBtn">Request Plan</button>
+        </div>
+
+        <div style="font-size:0.82rem;margin-top:0.9rem;color:rgba(255,255,255,0.65)">We reply within 1 business day. No obligations.</div>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h3 style="color:white;margin-bottom:0.8rem">What we do</h3>
+      <div class="services">
+        <article class="service reveal">
+          <div style="display:flex;align-items:center;gap:0.8rem"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden><path d="M3 12h18" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round"/></svg><h4>Product Engineering</h4></div>
+          <p>From discovery to delivery — we build scalable, maintainable products your users will love.</p>
+        </article>
+
+        <article class="service reveal">
+          <div style="display:flex;align-items:center;gap:0.8rem"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden><path d="M12 3v18" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round"/></svg><h4>Cloud & DevOps</h4></div>
+          <p>Deployments, CI/CD, observability and cost-optimized cloud architecture across providers.</p>
+        </article>
+
+        <article class="service reveal">
+          <div style="display:flex;align-items:center;gap:0.8rem"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden><path d="M4 7h16v10H4z" stroke="url(#grad1)" stroke-width="2" stroke-linejoin="round"/></svg><h4>AI & Automation</h4></div>
+          <p>Integrations, pipelines and smart features that amplify your team's capability.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="margin-top:2rem">
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:1.2rem;align-items:center">
+        <div class="reveal">
+          <h3 style="color:white">About Vitech</h3>
+          <p style="color:rgba(255,255,255,0.8);margin-top:0.5rem">We are a team of engineers, designers, and product people who help startups and enterprises build reliable digital products. We combine design thinking and engineering craft to reduce time-to-market.</p>
+
+          <ul style="margin-top:1rem;color:rgba(255,255,255,0.77);line-height:1.7">
+            <li>Human-centered design</li>
+            <li>Secure & compliant architecture</li>
+            <li>Fast iteration with measurable outcomes</li>
+          </ul>
+        </div>
+
+        <aside class="card reveal">
+          <h3>Why clients choose us</h3>
+          <p style="margin-bottom:0.8rem">A single team — design, engineering, QA — committed to delivering value every sprint.</p>
+          <div style="display:flex;gap:0.6rem">
+            <div style="flex:1">
+              <strong style="display:block;color:white">24/7</strong>
+              <span style="font-size:0.88rem;color:rgba(255,255,255,0.7)">Support</span>
+            </div>
+            <div style="flex:1">
+              <strong style="display:block;color:white">SLA</strong>
+              <span style="font-size:0.88rem;color:rgba(255,255,255,0.7)">Available</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:2.2rem">
+      <h3 style="color:white;margin-bottom:0.6rem">Start a project</h3>
+      <form id="contactForm" class="card reveal" style="display:grid;grid-template-columns:1fr 320px;gap:1rem;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:0.7rem">
+          <input name="name" placeholder="Your name" required style="padding:0.7rem;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:white">
+          <input name="email" type="email" placeholder="Email" required style="padding:0.7rem;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:white">
+          <input name="company" placeholder="Company (optional)" style="padding:0.7rem;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:white">
+          <textarea name="brief" placeholder="Project brief (one short paragraph)" rows="5" style="padding:0.7rem;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:white"></textarea>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.7rem">
+          <div style="background:rgba(255,255,255,0.02);padding:0.8rem;border-radius:10px">Budget range
+            <div style="margin-top:0.6rem;display:flex;gap:0.5rem">
+              <label style="display:inline-flex;gap:0.5rem;align-items:center"><input type="radio" name="budget" value="under10k"> Under $10k</label>
+              <label style="display:inline-flex;gap:0.5rem;align-items:center"><input type="radio" name="budget" value="10k50k"> $10k–50k</label>
+            </div>
+          </div>
+
+          <div style="margin-top:auto">
+            <button type="submit" class="cta" style="width:100%">Request Proposal</button>
+            <div style="font-size:0.85rem;color:rgba(255,255,255,0.66);margin-top:0.6rem">Or email us at <strong style="color:white">hello@vitech.example</strong></div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <strong style="color:white">Vitech</strong>
+          <div style="margin-top:0.6rem">© <span id="year"></span> Vitech Company — All rights reserved.</div>
+        </div>
+
+        <div style="display:flex;gap:1rem;align-items:center">
+          <a class="navlink" href="#">Privacy</a>
+          <a class="navlink" href="#">Terms</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Small progressive enhancements: reveal on scroll, simple form interactions
+    document.addEventListener('DOMContentLoaded',()=>{
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // reveal on scroll
+      const reveals = document.querySelectorAll('.reveal');
+      const obs = new IntersectionObserver(entries=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting) e.target.classList.add('visible');
+        });
+      },{threshold:0.12});
+      reveals.forEach(r=>obs.observe(r));
+
+      // email quick planner
+      const emailInput = document.getElementById('email');
+      const sendBtn = document.getElementById('sendBtn');
+      sendBtn.addEventListener('click',()=>{
+        const em = emailInput.value.trim();
+        if(!em || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){
+          emailInput.animate([{borderColor:'#ff6b6b'},{borderColor:'transparent'}],{duration:600});
+          emailInput.focus();
+          return;
+        }
+        // emulate sending
+        sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
+        setTimeout(()=>{sendBtn.textContent='Plan requested ✓';sendBtn.style.opacity=0.95},900);
+      });
+
+      // contact form validation + fake submit
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit',(ev)=>{
+        ev.preventDefault();
+        const data = new FormData(form);
+        // basic validation
+        if(!data.get('name') || !data.get('email')){alert('Please fill name and email.');return}
+        // show a compact toast
+        showToast('Thanks! Your request has been received — we\'ll email you soon.');
+        form.reset();
+      });
+
+      // small toast util
+      function showToast(msg){
+        const t = document.createElement('div');
+        t.textContent=msg; t.style.position='fixed'; t.style.right='20px'; t.style.bottom='20px'; t.style.background='linear-gradient(90deg,var(--accent),var(--accent-2))'; t.style.color='#071029'; t.style.padding='0.8rem 1rem'; t.style.borderRadius='10px'; t.style.boxShadow='0 10px 30px rgba(2,6,23,0.6)'; t.style.zIndex=9999;
+        document.body.appendChild(t);
+        setTimeout(()=>{t.style.transition='transform .6s, opacity .6s';t.style.transform='translateY(18px)';t.style.opacity='0';},2600);
+        setTimeout(()=>t.remove(),3300);
+      }
+
+      // keyboard shortcut: press 'd' to toggle a demo dark/light accent effect
+      let accentToggle=false;
+      window.addEventListener('keydown',(e)=>{if(e.key.toLowerCase()==='d'){accentToggle=!accentToggle;document.documentElement.style.setProperty('--accent', accentToggle? '#ffb86b' : '#06b6d4');document.documentElement.style.setProperty('--accent-2', accentToggle? '#ff6b6b' : '#8b5cf6');}})
+    });
+  </script>
+</body>
+</html>
